@@ -14,6 +14,10 @@ router.use('/step', stepRouter)
 
 router.post('/refresh', tokenController.refreshController)
 
+router.get('/health', (req: Request, res: Response) => {
+    res.status(200).json({ status: 'ok' })
+})
+
 router.all('*splat', (req: Request, res: Response, next: NextFunction) => {
     next(new AppError(`Роут ${req.originalUrl} не найден`, 404))
 })

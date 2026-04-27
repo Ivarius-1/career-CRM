@@ -7,7 +7,7 @@ const _dirname = path.dirname(fileURLToPath(import.meta.url))
 const runWorker = <T>(workerData: object): Promise<T> => {
     return new Promise<T>((resolve, reject) => {
         const worker = new Worker(
-            path.resolve(_dirname, '../Workers/bcrypt.worker.ts'),
+            path.resolve(_dirname, '../Workers/bcrypt.worker.js'),
             {
                 workerData,
                 execArgv: ['--require', 'ts-node/register']

@@ -23,7 +23,7 @@ export class goalController {
     })
 
     static updateGoalController = catchAsync(async(req:Request, res:Response, next:NextFunction) => {
-        const goalId = Number(req.params)
+        const goalId = Number(req.params.id)
         const userId = req.user!.id
         const status = req.body
 
@@ -43,7 +43,7 @@ export class goalController {
     })
 
     static deleteGoalController = catchAsync(async(req:Request, res:Response, next:NextFunction) => {
-        const goalId = Number(req.params)
+        const goalId = Number(req.params.id)
         const userId = req.user!.id
 
         if(isNaN(goalId)){

@@ -4,7 +4,7 @@ import { AppError } from "../Utils/AppError.js";
 import prisma from "../Configs/prisma.js";
 
 export const checkGoalOwner = catchAsync(async(req:Request, res:Response, next:NextFunction) => {
-    const goalId = Number(req.params)
+    const goalId = Number(req.params.id)
     const userId = req.user!.id
 
     const goal = await prisma.goal.findUnique({

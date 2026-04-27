@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers: 
+        - name: app
+          image: career-crm-app:latest
+          readinessProbe:
+            httpGet:
+              path: /app/health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /app/health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            failureThreshold: 3
+          imagePullPolicy: Never
+          command: ["/bin/sh", "-c"]
+          args: ["npx prisma migrate deploy && node dist/server.js"]
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: app-credentials
+            
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+spec:
+  selector:
+    app: app
+  ports:
+    - port: 3000
+      targetPort: 3000

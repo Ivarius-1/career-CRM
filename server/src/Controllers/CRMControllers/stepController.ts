@@ -9,7 +9,7 @@ import { getStepService } from "../../Services/CRMServices/StepServices/getStepS
 
 export class stepController {
     static createStepController = catchAsync(async(req:Request, res:Response, next: NextFunction) => {
-        const goalId = Number(req.params)
+        const goalId = Number(req.params.id)
 
         if(isNaN(goalId)){
             return next(new AppError('Неккоректный id', 400))
